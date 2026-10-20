@@ -259,15 +259,14 @@ Ao fim da sessão, use handoff para registrar o próximo passo e os arquivos rel
 
 unlazy é disciplina de conclusão, não otimização de lazy loading. CHECK e EXPECT representam comando e resultado esperado; os comandos precisam ser inspecionados antes de aprovação e execução. O hook opcional não é instalado só por usar a skill.
 
-<h2 id="catalogo">7. As 47 skills selecionadas</h2>
+<h2 id="catalogo">7. As 46 skills selecionadas</h2>
 
 Esta é a seleção do hub, sem incluir plugins pessoais ou tudo que existe nos fornecedores. **Pedido** identifica SKILL.md com disable-model-invocation: true; as demais podem ser chamadas pelo nome ou selecionadas pela tarefa, conforme o agente. Cada nome abaixo tem um prompt de exemplo no [Playbook](skills.html#catalogo).
 
-### Comuns — 9
+### Comuns — 8
 
 | Skill | Use para | O que esperar |
 |---|---|---|
-| using-agent-skills | Escolher o método conforme a tarefa. | Roteamento por fase e disciplina de escopo. |
 | spec-driven-development | Definir uma mudança antes do código. | Spec com requisitos e critérios de aceite. |
 | planning-and-task-breakdown | Dividir trabalho já compreendido. | Plano, tarefas, dependências e verificações. |
 | incremental-implementation | Implementar por partes funcionais. | Uma etapa verificável por vez. |

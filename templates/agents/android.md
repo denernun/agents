@@ -36,7 +36,7 @@ Android app — {{FAMILY}} (Java + XML Views today).
 - `claude-android-ninja`
 - `codegraph`
 - `debug-issue` / `explore-codebase` / `refactor-safely` / `review-changes`
-- `using-agent-skills` / `git-workflow-and-versioning` / `code-review-and-quality` / `security-and-hardening` / `observability-and-instrumentation`
+- `git-workflow-and-versioning` / `security-and-hardening` / `observability-and-instrumentation`
 
 ## Local
 <!-- Keep project-only notes below. Install-AgentHub preserves this section. -->

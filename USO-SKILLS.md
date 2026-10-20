@@ -46,7 +46,7 @@ Regra mental: **skill de contexto entra sozinha** quando você mexe no stack del
 | grilling / grill-me / grill-with-docs | Estressar um plano/decisão com perguntas duras |
 | wayfinder | Planejar trabalho gigante como mapa de tickets |
 | to-spec / to-tickets / triage / handoff | Transformar conversa em spec/tickets/brief/handoff |
-| using-agent-skills / writing-skills / setup-matt-pocock-skills | Descobrir, criar e configurar skills |
+| writing-skills / setup-matt-pocock-skills | Criar skills e configurar o fluxo de engenharia |
 
 ---
 
@@ -156,7 +156,8 @@ Ex.: `me grila sobre esse plano de migração`
 Gatilho: escopo grande demais pra uma sessão, ou fim de sessão.
 Ex.: `transforma essa conversa em tickets` · `faz o handoff pro próximo agente`
 
-**using-agent-skills / writing-skills / setup-matt-pocock-skills** — descobrir qual skill aplica, criar/editar skills, e configurar o repo pras skills de engenharia.
+**writing-skills / setup-matt-pocock-skills** — criar/editar skills e configurar o repo pras skills de engenharia.
+Pra descobrir qual skill aplica, use a tabela do topo deste arquivo e a seção de skills do AGENTS.md.
 Gatilho: mexer nas próprias skills.
 Ex.: `cria uma skill nova pra convenção de logging`
 

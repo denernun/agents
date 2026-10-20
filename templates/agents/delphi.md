@@ -27,7 +27,7 @@ Delphi VCL ERP — Domain / Providers / legado convivendo.
 ## Skills (from `D:\AGENTS`)
 - `delphi-erpclass`
 - `codegraph` / `debug-issue` / `explore-codebase` / `refactor-safely` / `review-changes`
-- `using-agent-skills` / `git-workflow-and-versioning` / `security-and-hardening` / `observability-and-instrumentation`
+- `git-workflow-and-versioning` / `security-and-hardening` / `observability-and-instrumentation`
 
 ## Local
 <!-- Keep project-only notes below. Install-AgentHub preserves this section. -->

@@ -83,8 +83,15 @@ Assert ((Get-IdeSkillRoots -Ides @('Cursor'))['.cursor/skills'] -eq 'Junction') 
 # --- Cross-project skills and Context7 install at user scope for every IDE
 $globalSkills=@(Get-GlobalSkillNames -Catalog $cat)
 Assert ($globalSkills -contains 'git-workflow-and-versioning') 'Git workflow skill is not global'
-Assert ($globalSkills -contains 'browser-testing-with-devtools') 'Browser testing skill is not global'
-Assert ($globalSkills -contains 'e2e-testing') 'Playwright E2E skill is not global'
+# Browser/UI skills are scoped to the families that use them (Angular, web
+# sites), so API, Delphi and Android projects do not pay their context cost.
+Assert ($globalSkills -notcontains 'browser-testing-with-devtools') 'Browser testing skill leaked to the global roots'
+Assert ($globalSkills -notcontains 'e2e-testing') 'Playwright E2E skill leaked to the global roots'
+$angularSkills=@(Get-ProjectSkillNames -Catalog $cat -FamilyCfg $families['angular'] -Family 'angular' -ProjectName 'sample-admin')
+Assert ($angularSkills -contains 'browser-testing-with-devtools') 'Angular projects lost the browser testing skill'
+$webSkills=@(Get-ProjectSkillNames -Catalog $cat -FamilyCfg $families['web'] -Family 'web' -ProjectName 'sample-www')
+Assert ($webSkills -contains 'browser-harness') 'Web sites lost the browser harness skill'
+Assert ($webSkills -contains 'e2e-testing') 'Web sites lost the Playwright E2E skill'
 Assert (@(Get-JsonProperty $cat.mcp 'global') -contains 'context7') 'Context7 is not declared global'
 Assert (@(Get-CatalogMcpCommon -Catalog $cat) -notcontains 'context7') 'Context7 remains in project-common MCPs'
 foreach ($skillName in $globalSkills) {
@@ -250,8 +257,10 @@ Assert (-not (Test-CopyUpToDate -LinkPath $copyLink -TargetPath $copyTarget)) 'C
 # --- Vendor provenance: one catalog key per upstream package, no shared names
 $lists=Get-UniversalSkillLists -Catalog $cat
 Assert (@($lists.Keys) -contains 'catalog.addyosmaniSkills') 'Addy Osmani selection lost its own catalog key'
-Assert (@($lists['catalog.addyosmaniSkills']) -contains 'using-agent-skills') 'Addy Osmani list is empty'
-Assert (@($lists['catalog.commonSkills']) -notcontains 'using-agent-skills') 'Addy Osmani skill still duplicated in commonSkills'
+Assert (@($lists['catalog.addyosmaniSkills']) -contains 'git-workflow-and-versioning') 'Addy Osmani list is empty'
+Assert (@($lists['catalog.commonSkills']) -notcontains 'git-workflow-and-versioning') 'Addy Osmani skill still duplicated in commonSkills'
+# The generic router was dropped: selection lives in AGENTS.md and USO-SKILLS.md.
+Assert (@($lists['catalog.addyosmaniSkills']) -notcontains 'using-agent-skills') 'Generic skill router is back in the global set'
 Assert-NoSkillNameCollisions -Lists $lists
 $clash=[ordered]@{ 'catalog.a'=@('shared','x'); 'catalog.b'=@('shared') }
 $collided=$false
@@ -266,8 +275,11 @@ $angularSkills=@(Get-ProjectSkillNames -Catalog $cat -FamilyCfg $cat.families.an
 foreach ($expected in @('angular-coreui','coreui-styling','contract-first')) {
   Assert ($angularSkills -contains $expected) "Angular project lost $expected"
 }
-foreach ($globalName in @('using-agent-skills','unlazy','tdd','systematic-debugging','codegraph','browser-testing-with-devtools','e2e-testing')) {
+foreach ($globalName in @('using-agent-skills','unlazy','tdd','systematic-debugging','codegraph')) {
   Assert ($angularSkills -notcontains $globalName) "$globalName should be user-global, not project-linked"
+}
+foreach ($scoped in @('browser-testing-with-devtools','browser-harness','frontend-ui-engineering','e2e-testing')) {
+  Assert ($angularSkills -contains $scoped) "Angular project lost the scoped skill $scoped"
 }
 Assert (@($angularSkills).Count -eq @($angularSkills | Select-Object -Unique).Count) 'Resolved skill list has duplicates'
 $optedOut=[pscustomobject]@{ skills=@('codegraph'); disabledCommonSkills=@('tdd','unlazy') }

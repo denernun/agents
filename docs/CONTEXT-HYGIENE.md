@@ -504,7 +504,7 @@ mattpocock).
 com o superpowers), `debugging-and-error-recovery` (= `debug-issue` +
 `systematic-debugging`), `code-simplification` (= `refactor-safely` +
 `improve-codebase-architecture`), `context-engineering` (segundo meta-roteador,
-conflita com `using-agent-skills`), `interview-me` / `idea-refine` (= `grill-me` /
+a seleção de skills já está no AGENTS.md e no `USO-SKILLS.md`), `interview-me` / `idea-refine` (= `grill-me` /
 `grilling`), `doubt-driven-development` e `source-driven-development`
 (sobreposição parcial, evitando um terceiro "questione-se" e redundância com o
 MCP context7), `browser-testing-with-devtools` em `minimal` (sem o MCP lá).

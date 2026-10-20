@@ -67,7 +67,10 @@
       ],
       "skills": [
         "angular-coreui",
-        "coreui-styling"
+        "coreui-styling",
+        "browser-harness",
+        "frontend-ui-engineering",
+        "browser-testing-with-devtools"
       ],
       "mcp": [
         "playwright",
@@ -102,6 +105,20 @@
       "cursorRule": "stack-pointer-android.mdc",
       "extraRules": []
     },
+    "web": {
+      "match": [
+        "*-www",
+        "*-ajuda"
+      ],
+      "skills": [
+        "browser-harness",
+        "frontend-ui-engineering"
+      ],
+      "mcp": [],
+      "agentsTemplate": "minimal.md",
+      "cursorRule": null,
+      "extraRules": []
+    },
     "minimal": {
       "match": [
         "*"
@@ -118,17 +135,12 @@
     "debug-issue",
     "explore-codebase",
     "refactor-safely",
-    "review-changes",
-    "browser-harness",
-    "frontend-ui-engineering",
-    "browser-testing-with-devtools",
-    "e2e-testing"
+    "review-changes"
   ],
   "commonSkills": [
     "unlazy"
   ],
   "addyosmaniSkills": [
-    "using-agent-skills",
     "git-workflow-and-versioning",
     "security-and-hardening",
     "observability-and-instrumentation",

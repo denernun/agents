@@ -2,7 +2,7 @@
 
 > Descubra qual skill usar, como pedir ajuda ao agente e como conferir o resultado.
 
-Revisado em **18/09/2026**, a partir do catálogo, dos SKILL.md e dos scripts deste checkout. São **47 skills selecionadas**: 9 comuns, 15 Matt Pocock, 7 Superpowers, 10 de tecnologia/navegação e 6 ECC. Isso é o catálogo do hub, não a quantidade carregada em cada IDE. Plugins pessoais e outras skills presentes apenas em vendor não entram nessa conta.
+Revisado em **18/09/2026**, a partir do catálogo, dos SKILL.md e dos scripts deste checkout. São **46 skills selecionadas**: 8 comuns, 15 Matt Pocock, 7 Superpowers, 10 de tecnologia/navegação e 6 ECC. Isso é o catálogo do hub, não a quantidade carregada em cada IDE. Plugins pessoais e outras skills presentes apenas em vendor não entram nessa conta.
 
 <style>
 #main-content { line-height: 1.75; overflow-wrap: anywhere; }
@@ -97,13 +97,12 @@ Escolha **uma entrada** e acrescente complementos conforme a necessidade. Por ex
 
 **Automática/pedido** significa que a skill pode ser escolhida pela tarefa ou chamada pelo nome. **Pedido** significa que seu SKILL.md desabilita a invocação automática. Disponibilidade depende do projeto, da instalação e da IDE.
 
-### 3.1 Skills comuns — 9
+### 3.1 Skills comuns — 8
 
 Distribuídas como base, com exceções por família. No Delphi, as nove estão bloqueadas no catálogo atual.
 
 | Skill | Quando usar e o que faz | Como pedir no chat |
 |---|---|---|
-| using-agent-skills | Escolhe o processo adequado à fase da tarefa e orienta escopo e verificação. | Use using-agent-skills para indicar o melhor ponto de partida para esta tarefa. |
 | spec-driven-development | Quando requisitos estão vagos; registra objetivo, limites, comportamento e critérios de sucesso antes do código. | Use spec-driven-development para especificar recuperação de senha. Não implemente ainda. |
 | planning-and-task-breakdown | Com requisitos definidos; divide em etapas verificáveis. Produz tasks/plan.md e, por padrão, tasks/todo.md; pode usar o tracker definido pelo projeto. | Leia a spec e use planning-and-task-breakdown para planejar as etapas e dependências. |
 | incremental-implementation | Para executar o plano em partes pequenas que funcionem e possam ser verificadas. | Use incremental-implementation para concluir apenas a próxima tarefa do plano. |
@@ -282,18 +281,19 @@ O hook opcional do unlazy é uma instalação separada; não é ativado por simp
 
 <h2 id="distribuicao">5. O que chega a cada projeto?</h2>
 
-O instalador usa exceções explícitas de projectFamilies, depois arquivos/dependências de Angular e NestJS, e então os padrões de nome. Uma pasta terminada em -www também pode ser reconhecida como Angular pelo conteúdo.
+O instalador usa exceções explícitas de projectFamilies, depois arquivos/dependências de Angular e NestJS, e então os padrões de nome. Uma pasta terminada em -www também pode ser reconhecida como Angular pelo conteúdo; quando não é, cai na família Web.
 
 | Família | Skills locais | MCPs por projeto |
 |---|---|---|
 | NestJS | nestjs-clean-architecture, contract-first, api-design | mongodb; openapi quando Swagger/configuração forem detectados. |
 | Angular | angular-coreui, coreui-styling, contract-first | playwright e coreui; Chrome DevTools conforme configuração. |
 | Android | claude-android-ninja | Nenhum adicional. |
-| minimal | Nenhuma; frontend/browser/E2E ficam globais sob demanda. | Sites recebem playwright e chrome-devtools. |
+| Web (`*-www`, `*-ajuda`) | frontend-ui-engineering, browser-harness, e2e-testing | playwright e chrome-devtools. |
+| minimal | Nenhuma; E2E só quando o nome casar com `*-www`/`*-ajuda`. | Nenhum adicional. |
 | Delphi | delphi-erpclass | Nenhum MCP adicional além de CodeGraph/filesystem por projeto. |
 | Manutenção do hub | skill-stocktake, eval-harness e security-scan no AgentHub | Não são distribuídas nos projetos de produto. |
 
-Skills cross-stack de Git, desenvolvimento, depuração, revisão, UI e browser são instaladas globalmente. As regras obrigatórias de stack permanecem locais para evitar aplicá-las a um projeto de tecnologia diferente.
+Skills cross-stack de Git, desenvolvimento, depuração e revisão são instaladas globalmente. As de UI e navegador ficam só nas famílias onde fazem sentido (Angular e Web; E2E também por nome em `*-www`/`*-ajuda`), pelo mesmo motivo: evitar carregar contexto de frontend em API, Delphi ou Android. As regras obrigatórias de stack permanecem locais.
 
 Context7 e ai-memory são globais. CodeGraph e filesystem são MCPs comuns por projeto; Context7 já vem separado da configuração de projeto. Ter CodeGraph configurado não significa que o índice local já esteja disponível.
 

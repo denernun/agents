@@ -385,8 +385,9 @@ git -C D:\AGENTS submodule update --remote
 
 [`obra/superpowers`](https://github.com/obra/superpowers) — metodologia de
 desenvolvimento. **Só um subconjunto** entra no hub: as skills que **não**
-colidem com o roteador base (`using-agent-skills`, do addyosmani) nem com as
-skills do Matt Pocock. Lista em `catalog/projects.json` → `superpowersSkills`:
+colidem com as skills do Matt Pocock nem com a seleção de skills que o
+AGENTS.md e o `USO-SKILLS.md` já descrevem. Lista em `catalog/projects.json` →
+`superpowersSkills`:
 
 | Skill | Por que entra |
 |---|---|
@@ -399,7 +400,7 @@ skills do Matt Pocock. Lista em `catalog/projects.json` → `superpowersSkills`:
 | `writing-skills` | TDD aplicado a skills (útil pra manter o próprio hub) |
 
 **Ficaram de fora** (redundantes com o que já está ativo):
-`using-superpowers` (roteador — conflita com `using-agent-skills`),
+`using-superpowers` (roteador — a seleção de skills já está no AGENTS.md e no `USO-SKILLS.md`),
 `brainstorming` (usa-se `grilling`/`grill-me` do Matt Pocock),
 `test-driven-development` (usa-se `tdd` do Matt Pocock, mais enxuto),
 `writing-plans`/`executing-plans`/`subagent-driven-development`

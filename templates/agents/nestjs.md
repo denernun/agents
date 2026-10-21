@@ -21,14 +21,14 @@ npm run lint && npm run build && npm test
 
 ## Eficiência de execução
 - Resultado primeiro: não repita o pedido nem narre passos rotineiros.
-- Detalhes, alternativas ou tabelas só quando o pedido ou o risco exigir.
-- Pesquise símbolos antes de abrir arquivos e limite a saída na origem (saídas de Read/Edit/Write ficam completas).
+- Tabelas e detalhes só quando o pedido, o risco ou a decisão exigir.
+- Pesquise símbolos antes de abrir arquivos e limite a saída na origem (Read/Edit/Write ficam completos).
 - Nunca economize em segurança, validação, testes, acessibilidade, diagnóstico ou requisitos explícitos.
 
 ## Seleção do projeto e debug local
-- A pasta aberta é o repositório-alvo; a família é a pasta acima em `D:\SISTEMAS`.
-- “Verifique a API” = o `*-api` irmão dessa família; não atravesse famílias sem pedido explícito.
-- Para debug, leia a porta configurada e reutilize o serviço já ativo; se subir um processo, registre o PID raiz e encerre só essa árvore ao terminar (sem matar o terminal pai). Nunca mate listener preexistente.
+- A pasta aberta é o repositório-alvo; a família é a pasta pai em `D:\SISTEMAS`.
+- “Verifique a API” = o `*-api` da mesma família (se o atual já for a API, use-o); não cruze famílias sem pedido.
+- Debug: reuse o serviço já ativo na porta configurada; se subir um processo, anote o PID raiz e encerre só essa árvore ao final (sem matar o terminal pai). Nunca mate listener alheio.
 
 ## Skills (from `D:\AGENTS`)
 - `nestjs-clean-architecture` / `codegraph`

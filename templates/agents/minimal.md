@@ -1,22 +1,20 @@
 # {{PROJECT}}
 
 ## Agent instructions
-> Keep this file short — stack guides live in `D:\AGENTS` skills (on demand).
 - Chat in **Portuguese**; code in **English**.
-- Prefer skill **codegraph** (`codegraph_explore`) before broad Grep/Glob when the graph MCP is configured.
+- Prefer skill **codegraph** (`codegraph_explore`) before broad Grep/Glob when the MCP is configured.
 - Load the stack skill that matches this repo (nestjs / angular / android) from `D:\AGENTS`.
 
 ## Eficiência de execução
-- Entregue o resultado primeiro; não repita o pedido nem narre passos rotineiros.
-- Use detalhes, alternativas ou tabelas apenas quando o pedido, o risco ou uma decisão exigir.
-- Pesquise símbolos antes de abrir arquivos e limite a saída na origem; preserve por completo resultados de Read/Edit/Write.
+- Resultado primeiro: não repita o pedido nem narre passos rotineiros.
+- Detalhes, alternativas ou tabelas só quando o pedido ou o risco exigir.
+- Pesquise símbolos antes de abrir arquivos e limite a saída na origem (saídas de Read/Edit/Write ficam completas).
 - Nunca economize em segurança, validação, testes, acessibilidade, diagnóstico ou requisitos explícitos.
 
 ## Seleção do projeto e debug local
-- A pasta aberta define o repositório-alvo. A família é a pasta de produto mais próxima sob `D:\SISTEMAS` (ERPCLASS, NFECLASS, MOBICLASS, SHOPCLASS, CRMCLASS ou CLOUDCLASS); confirme o caminho antes de escolher outro repositório.
-- Quando o pedido disser “verifique a API”, procure o repositório `*-api` dentro dessa mesma pasta de família e confirme o nome/caminho. Se o repositório atual já for a API, use-o. Não atravesse para outra família sem pedido explícito.
-- Antes de iniciar uma API para debug, leia a porta configurada e verifique se já há listener. Identifique o serviço e reutilize a API em execução quando servir ao pedido; não inicie outra instância na mesma porta.
-- Se iniciar um processo de debug, registre o PID raiz que você iniciou. Ao terminar, encerre a árvore desse PID sem matar o terminal pai e confirme que a porta foi liberada. Nunca encerre um listener preexistente ou de outro projeto.
+- A pasta aberta é o repositório-alvo; a família é a pasta acima em `D:\SISTEMAS`.
+- “Verifique a API” = o `*-api` irmão dessa família; não atravesse famílias sem pedido explícito.
+- Para debug, leia a porta configurada e reutilize o serviço já ativo; se subir um processo, registre o PID raiz e encerre só essa árvore ao terminar (sem matar o terminal pai). Nunca mate listener preexistente.
 
 ## Skills (from `D:\AGENTS`)
 - `codegraph`

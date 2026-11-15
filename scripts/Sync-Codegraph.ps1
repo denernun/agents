@@ -45,7 +45,7 @@ foreach ($project in $Projects) {
     if ($configs[$relative] -eq 'toml') { $request.format='toml' }
     else {
       $request.property=$configs[$relative]
-      if ($request.property -eq 'mcp') { $request.servers=ConvertTo-OpenCodeMcpServers -Servers @{codegraph=$server} }
+      if ($request.property -eq 'mcp') { $request.format='opencode'; $request.servers=ConvertTo-OpenCodeMcpServers -Servers @{codegraph=$server} }
     }
     Invoke-HubConfig $request
   }

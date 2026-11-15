@@ -20,6 +20,9 @@ Assert ((Get-ProjectFamily -Name 'sample-app' -Families $families -RepoPath $rep
 $vars=@{HUB=$HubPath;REPO=$repo;CONTEXT7_API_KEY=''}
 $names=@('codegraph','context7','filesystem','playwright','coreui')
 Write-McpConfigs -RepoPath $repo -Ides @('Cursor','Claude','Codex','OpenCode','Antigravity') -Vars $vars -ServerNames $names -ManagedServers $names -SkipIdes $null
+$ocInstalled=Get-Content (Join-Path $repo 'opencode.json') -Raw | ConvertFrom-Json
+Assert (@($ocInstalled.mcp.servers.PSObject.Properties).Count -eq 5) 'OpenCode V2 MCP servers missing'
+Assert (-not $ocInstalled.mcp.servers.codegraph.PSObject.Properties['enabled']) 'OpenCode V1 enabled field still written'
 $claude=Get-Content (Join-Path $repo '.mcp.json') -Raw | ConvertFrom-Json
 Assert (@($claude.mcpServers.PSObject.Properties).Count -eq 5) 'Claude lost MCPs when Cursor active'
 Assert (($claude.mcpServers.coreui.args -join ' ') -match '--framework bootstrap') 'CoreUI MCP must use Bootstrap framework reference'
@@ -48,7 +51,7 @@ Assert (-not (Test-Path (Join-Path $repo '.agents/skills/test'))) 'Hub junction 
 Assert (Test-Path $skill) 'Junction cleanup deleted source'
 Remove-HubIdeArtifacts -RepoPath $repo -Ide OpenCode
 $oc=Get-Content (Join-Path $repo 'opencode.json') -Raw | ConvertFrom-Json
-Assert (@($oc.mcp.PSObject.Properties).Count -eq 0) 'OpenCode uninstall incomplete'
+Assert (@($oc.mcp.servers.PSObject.Properties).Count -eq 0) 'OpenCode uninstall incomplete'
 Assert (Test-HubSkill (Join-Path $sourceHub 'skills/delphi-erpclass')) 'Delphi metadata invalid'
 # An empty graph directory must not suppress initialization; a database must.
 $emptyProject=Join-Path $testRoot 'empty-index'
@@ -140,7 +143,8 @@ $globalRoots=Get-IdeGlobalSkillRoots -Ides $allIdes
       Assert (@($reply.servers) -contains 'context7') 'Global Context7 missing from Codex config'
     } else {
       $obj=Get-Content -LiteralPath $path -Raw | ConvertFrom-Json
-      Assert ($obj.($target.Property).PSObject.Properties.Name -contains 'context7') "Global Context7 missing from $path"
+      $map = if ($target.Format -eq 'opencode') { $obj.mcp.servers } else { $obj.($target.Property) }
+      Assert ($map.PSObject.Properties.Name -contains 'context7') "Global Context7 missing from $path"
     }
   }
   $openCodeConfig=Get-Content -LiteralPath $openCodeTarget -Raw | ConvertFrom-Json

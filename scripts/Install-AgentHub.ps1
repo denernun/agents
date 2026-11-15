@@ -1505,8 +1505,7 @@ function Merge-McpJsonTemplates {
 }
 
 function ConvertTo-OpenCodeMcpServers {
-  # OpenCode's schema (https://opencode.ai/docs/mcp-servers) puts servers
-  # directly under the top-level "mcp" key (no nested "servers" wrapper).
+  # Native OpenCode V2 server entries; the writer places them under mcp.servers.
   param([System.Collections.IDictionary]$Servers)
   $ocServers = [ordered]@{}
   foreach ($name in $Servers.Keys | Sort-Object) {
@@ -1519,7 +1518,6 @@ function ConvertTo-OpenCodeMcpServers {
     $cfg = [ordered]@{
       type = 'local'
       command = $command.ToArray()
-      enabled = $true
     }
     $cwdProp = $server.PSObject.Properties['cwd']
     if ($cwdProp -and $cwdProp.Value) { $cfg.cwd = $cwdProp.Value }
@@ -1536,7 +1534,7 @@ function ConvertTo-OpenCodeMcpServers {
 
 function Write-OpenCodeConfig {
   param([string]$RepoPath, [System.Collections.Specialized.OrderedDictionary]$McpServers, [string[]]$ManagedServers, [switch]$DryRun)
-  Invoke-HubConfig @{path=(Join-Path $RepoPath 'opencode.json'); servers=$McpServers; property='mcp'; managed=$ManagedServers; adopt=[bool]$AdoptLegacyConfigs; dry=[bool]$DryRun}
+  Invoke-HubConfig @{path=(Join-Path $RepoPath 'opencode.json'); format='opencode'; servers=$McpServers; managed=$ManagedServers; adopt=[bool]$AdoptLegacyConfigs; dry=[bool]$DryRun}
 }
 
 function Write-McpConfigs {
@@ -1577,8 +1575,7 @@ function Write-McpConfigs {
     foreach ($k in $ideServers.Keys) { $plain[$k] = $ideServers[$k] }
     # Path and property come from Get-IdeRegistry; only the two genuinely
     # different formats need their own branch. Notes on the non-obvious paths:
-    #   OpenCode    - <repo>\opencode.json, "mcp" is a flat server map
-    #                 (opencode.ai/docs/config, /docs/mcp-servers)
+    #   OpenCode    - <repo>\opencode.json, servers under "mcp.servers"
     #   Antigravity - .agents\mcp_config.json, never a ".antigravity" folder
     #   Claude Code - <repo>\.mcp.json (code.claude.com/docs/en/mcp)
     #   Devin       - .devin\mcp_config.json (older .devin\mcp.json is leftover)
@@ -1663,7 +1660,7 @@ function Write-GlobalMcpConfigs {
       Invoke-HubConfig $request
     } elseif ($target.Format -eq 'opencode') {
       $ocServers = ConvertTo-OpenCodeMcpServers -Servers $plain
-      $request = @{path=$path; servers=$ocServers; property='mcp'; managed=$managed; adopt=[bool]$AdoptLegacyConfigs; dry=[bool]$DryRun}
+      $request = @{path=$path; format='opencode'; servers=$ocServers; managed=$managed; adopt=[bool]$AdoptLegacyConfigs; dry=[bool]$DryRun}
       if ($AdoptLegacyConfigs) { $request.legacy_adopt=@('context7') }
       Invoke-HubConfig $request
     } else {

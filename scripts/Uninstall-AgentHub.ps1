@@ -127,7 +127,7 @@ if ($GlobalMcp) {
       Invoke-HubConfig @{path=$path; format='toml'; remove=$true; dry=[bool]$DryRun; legacy_global=$legacyNames}
     } else {
       $request = @{path=$path; remove=$true; managed=$globalMcpNames; adopt=$false; legacy_adopt=$globalMcpNames; dry=[bool]$DryRun}
-      if ($target.Format -eq 'opencode') { $request.property='mcp' }
+      if ($target.Format -eq 'opencode') { $request.format='opencode' }
       else { $request.property=$target.Property }
       Invoke-HubConfig $request
     }

@@ -108,7 +108,9 @@ function Remove-HubIdeArtifacts {
   $path = Join-Path $RepoPath $entry.Mcp
   if (Test-Path -LiteralPath $path) {
     $request = @{path=$path; remove=$true; dry=[bool]$DryRun}
-    if ($entry.Property -eq 'toml') { $request.format='toml' } else { $request.property=$entry.Property }
+    if ($entry.Property -eq 'toml') { $request.format='toml' }
+    elseif ($Ide -eq 'OpenCode') { $request.format='opencode' }
+    else { $request.property=$entry.Property }
     Invoke-HubConfig $request
   }
   # Cursor's rule files are whatever templates/rules currently holds, so they

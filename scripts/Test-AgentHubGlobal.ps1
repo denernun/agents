@@ -56,7 +56,9 @@ foreach ($path in (Get-IdeGlobalMcpTargets -Ides $Ides).Keys) {
         if ($LASTEXITCODE -ne 0) { throw 'Invalid TOML' }
         $configured=@($reply.servers)
       } else {
-        $request=@{action='inspect-json';path=$path;property=$target.Property} | ConvertTo-Json -Compress
+        $inspect=@{action='inspect-json';path=$path;property=$target.Property}
+        if ($target.Format -eq 'opencode') { $inspect.format='opencode' }
+        $request=$inspect | ConvertTo-Json -Compress
         $reply=$request | & $python (Join-Path $PSScriptRoot 'agenthub_config.py') | ConvertFrom-Json
         if ($LASTEXITCODE -ne 0) { throw 'Invalid JSON' }
         $configured=@($reply.servers)

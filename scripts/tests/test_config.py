@@ -14,6 +14,43 @@ spec.loader.exec_module(config)
 
 
 class ConfigTests(unittest.TestCase):
+    def test_opencode_v2_migrates_owned_and_preserves_manual(self):
+        old = {'type': 'local', 'command': ['hub'], 'enabled': True}
+        new = {'type': 'local', 'command': ['hub']}
+        self.path.write_text(json.dumps({'model': 'keep', 'mcp': {
+            'manual': {'type': 'local', 'command': ['custom']},
+            'servers': {'other': {'type': 'remote', 'url': 'https://example.test'}},
+            'timeout': {'startup': 1234}}}))
+        self.call(property='mcp', servers={'context7': old})
+        self.call(format='opencode', servers={'context7': new})
+        result = json.loads(self.path.read_text())
+        self.assertNotIn('context7', result['mcp'])
+        self.assertEqual(result['mcp']['servers']['context7'], new)
+        self.assertEqual(result['mcp']['manual']['command'], ['custom'])
+        self.assertIn('other', result['mcp']['servers'])
+        self.assertEqual(result['mcp']['timeout']['startup'], 1234)
+        self.assertFalse(self.call(format='opencode', servers={'context7': new})['changed'])
+        self.call(format='opencode', remove=True)
+        self.assertNotIn('context7', json.loads(self.path.read_text())['mcp']['servers'])
+
+    def test_opencode_preserves_manual_legacy_collision(self):
+        manual = {'type': 'local', 'command': ['custom']}
+        self.path.write_text(json.dumps({'mcp': {'context7': manual}}))
+        self.call(format='opencode', servers={'context7': {'type': 'local', 'command': ['hub']}})
+        mcp = json.loads(self.path.read_text())['mcp']
+        self.assertEqual(mcp['context7'], manual)
+        self.assertNotIn('context7', mcp['servers'])
+
+    def test_opencode_partial_refresh_converts_previous_owned(self):
+        self.call(property='mcp', servers={
+            'old': {'type': 'local', 'command': ['old'], 'enabled': True},
+            'codegraph': {'type': 'local', 'command': ['before'], 'enabled': True}})
+        self.call(format='opencode', partial=True, servers={
+            'codegraph': {'type': 'local', 'command': ['after']}})
+        servers = json.loads(self.path.read_text())['mcp']['servers']
+        self.assertEqual(servers['old']['disabled'], False)
+        self.assertEqual(servers['codegraph']['command'], ['after'])
+
     def test_partial_refresh_preserves_other_owned_servers(self):
         for fmt in ('json', 'toml'):
             with self.subTest(format=fmt):

@@ -94,6 +94,13 @@ def legacy(name, value):
     return name in packages and packages[name] in text
 
 
+def opencode_v2(value):
+    value = dict(value)
+    if 'enabled' in value:
+        value.setdefault('disabled', not value.pop('enabled'))
+    return value
+
+
 def render_toml(servers):
     lines = []
     for name, server in sorted(servers.items()):
@@ -134,6 +141,8 @@ def update(request):
     if request.get('partial'):
         # A targeted refresh must retain other owned servers and their ownership.
         desired = {**state.get('servers', {}), **desired}
+    if request.get('format') == 'opencode':
+        desired = {name: opencode_v2(value) for name, value in desired.items()}
     remove = request.get('remove', False)
     managed = request.get('managed', [])
     adopt = request.get('adopt', False)
@@ -270,13 +279,38 @@ def update(request):
         if not isinstance(parsed, dict):
             raise ValueError('Config must be an object')
         prop = request.get('property', 'mcpServers')
-        current = parsed.get(prop, {})
+        opencode = request.get('format') == 'opencode'
+        if opencode:
+            mcp = parsed.setdefault('mcp', {})
+            if not isinstance(mcp, dict):
+                raise ValueError('MCP config must be an object')
+            current = mcp.setdefault('servers', {})
+        else:
+            current = parsed.get(prop, {})
         if not isinstance(current, dict):
             raise ValueError('MCP map must be an object')
         previous = state.get('servers', {})
         owned = dict(previous)
+        blocked = set()
         adopt_names = set(managed) if adopt else set()
         adopt_names.update(request.get('legacy_adopt', []))
+        if opencode:
+            # Only migrate flat entries that the hub can prove it owns. A
+            # manual legacy entry must not be shadowed by a new V2 entry.
+            for name, value in list(mcp.items()):
+                if name in ('servers', 'timeout'):
+                    continue
+                is_owned = name in previous and value == previous[name]
+                is_adopted = name in adopt_names and legacy(name, value)
+                if (is_owned or is_adopted) and name not in current:
+                    if not remove and name in desired:
+                        current[name] = desired[name]
+                        owned[name] = desired[name]
+                    del mcp[name]
+                elif name in desired:
+                    blocked.add(name)
+                    desired.pop(name)
+                    messages.append('Preserved legacy MCP: ' + name)
         if adopt_names:
             for name, value in current.items():
                 if name in adopt_names and name not in owned and legacy(name, value):
@@ -293,6 +327,10 @@ def update(request):
                 owned[name] = value
         next_owned = {}
         for name, value in list(current.items()):
+            if name in blocked:
+                if name in owned and value == owned[name]:
+                    next_owned[name] = value
+                continue
             if name in owned and value == owned[name]:
                 if remove or name not in desired:
                     del current[name]
@@ -305,7 +343,8 @@ def update(request):
                     next_owned[name] = value
                 else:
                     messages.append('Preserved manual MCP: ' + name)
-        parsed[prop] = current
+        if not opencode:
+            parsed[prop] = current
         new = json.dumps(parsed, ensure_ascii=False, indent=2) + '\n'
         new_state = {'path': str(path), 'servers': next_owned}
     if request.get('dry'):
@@ -348,6 +387,12 @@ def main():
             servers = parsed.get(request.get('property', 'mcpServers'), {})
             if not isinstance(servers, dict):
                 raise ValueError('MCP map must be an object')
+            if request.get('format') == 'opencode':
+                nested = servers.get('servers', {})
+                if not isinstance(nested, dict):
+                    raise ValueError('MCP servers must be an object')
+                servers = {**{k: v for k, v in servers.items()
+                              if k not in ('servers', 'timeout')}, **nested}
             result = {'valid': True, 'servers': list(servers),
                       'disabled': [name for name, value in servers.items()
                                    if isinstance(value, dict) and (value.get('disabled') is True or value.get('enabled') is False)]}

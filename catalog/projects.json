@@ -35,6 +35,8 @@
     "nestjs": {
       "match": [
         "*-api",
+        "*-cob",
+        "*-conn",
         "*-auth",
         "*-sync",
         "*-hook",
@@ -59,8 +61,6 @@
         "*-admin",
         "*-dash",
         "*-app",
-        "*-cob",
-        "*-conn",
         "*-cota",
         "*-mkt",
         "*-help"
@@ -203,7 +203,8 @@
     "VSCode"
   ],
   "excludeIdes": [
-    "Devin"
+    "Devin",
+    "Kiro"
   ],
   "excludeProjectNames": [
     "node_modules",

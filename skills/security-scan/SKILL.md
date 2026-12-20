@@ -41,4 +41,4 @@ verified coverage, and findings with evidence. Execution failure is not a clean
 scan; a high grade is not proof of complete security. Prepare fixes as ordinary
 reviewable hub edits; avoid the scanner's auto-fix path, which bypasses hub ownership.
 
-Source: [ECC security-scan](https://github.com/affaan-m/ECC/tree/8321021c54d670126ce3b2969d5deb880b4b0c2a/skills/security-scan), MIT; see [LICENSE](LICENSE).
+Source: [ECC security-scan](https://github.com/affaan-m/ECC/tree/794513ac4b188d2bca645a9e44e258c89c8ba92e/skills/security-scan), MIT; see [LICENSE](LICENSE).

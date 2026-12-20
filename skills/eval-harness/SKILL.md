@@ -52,4 +52,4 @@ flags, custom executors or changes to the vendor. Run ordinary authorized projec
 checks using the host's existing tools, never as a substitute containment backend.
 A capsule/receipt verifies record integrity, not OS containment or candidate safety.
 
-Source: [ECC eval-harness](https://github.com/affaan-m/ECC/tree/8321021c54d670126ce3b2969d5deb880b4b0c2a/skills/eval-harness), MIT; see [LICENSE](LICENSE).
+Source: [ECC eval-harness](https://github.com/affaan-m/ECC/tree/794513ac4b188d2bca645a9e44e258c89c8ba92e/skills/eval-harness), MIT; see [LICENSE](LICENSE).

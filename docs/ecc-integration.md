@@ -1,7 +1,7 @@
 # ECC selecionado no AgentHub
 
 Integração de seis skills de [affaan-m/ECC](https://github.com/affaan-m/ECC),
-revisão `8321021c54d670126ce3b2969d5deb880b4b0c2a`. O submodule `vendor/ecc`
+revisão `794513ac4b188d2bca645a9e44e258c89c8ba92e`. O submodule `vendor/ecc`
 preserva a fonte original; as adaptações distribuídas são arquivos versionados
 em `skills/`, com licença MIT e atribuição em cada pasta.
 
@@ -45,11 +45,14 @@ exigem o checkout original: `git submodule update --init -- vendor/ecc`.
   produtos prevalecem. Referências genéricas ficam sob demanda em `reference.md`.
 - **e2e-testing:** exemplos corrigidos para listener antes da ação, assertions
   de UI, tracing do Playwright Test e `outputDir`. Usa a versão instalada no
-  projeto; não instala Playwright ao carregar a skill.
+  projeto; não instala Playwright ao carregar a skill. Jornada que altera dados
+  só roda em sandbox autorizado, com fixture sintética; artefato autenticado
+  permanece local até revisão e redação.
 - **skill-stocktake:** Python padrão, sem Bash/jq/hooks. Hash de conteúdo e
   arquivos auxiliares, aliases por caminho resolvido, uso desconhecido (`null`).
-  Inventário incompleto não gera comparação de remoções. Não executa instruções
-  das skills nem produz vereditos de qualidade automaticamente.
+  Pastas `.trash` ficam de fora do inventário vivo. Inventário incompleto não
+  gera comparação de remoções. Não executa instruções das skills nem produz
+  vereditos de qualidade automaticamente.
 - **eval-harness:** workflow independente de `/eval`; utilitários opcionais em
   `vendor/ecc/scripts/`. A recusa upstream `gate.isolation_required` permanece.
   Não constitui um executor isolado de candidatos.

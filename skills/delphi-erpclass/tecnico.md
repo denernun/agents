@@ -5,7 +5,14 @@ Carregue só a seção que interessa. Adaptado do plugin `delphi-dev`
 
 ## FireDAC
 
-### Padrão de query
+### Classes do sistema primeiro
+
+Em código novo, use `Query`/`IQuery`, `Connection` e `Transaction` do domain.
+O exemplo abaixo com `TFDQuery` serve para ler legado e diagnosticar; não é o
+padrão para formulário ou serviço novo. Só use componente FireDAC direto se
+nenhuma classe do sistema atender, e diga o porquê.
+
+### Padrão de query (legado / diagnóstico)
 
 ```pascal
 procedure TClienteRepository.Salvar(ACliente: ICliente);
@@ -103,7 +110,17 @@ uma variável local declarada fora do laço continua sendo uma única variável.
 
 ## Build com log
 
-`compilar.bat` (raiz → `source\compilar.bat`) não grava log. Para o agente:
+Prefira o compilador atual do repositório, na raiz:
+
+```powershell
+pwsh -NoProfile -File tools\compilar-erp.ps1
+```
+
+O log fica em `%TEMP%\erp-compilar\build.log`. O `ERPClass.exe` de `bin` não
+pode estar aberto. Detalhe em `docs/Build.Testes.PDV.md`.
+
+`compilar.bat` (raiz → `source\compilar.bat`) não grava log. Se ainda for
+usado:
 
 ```powershell
 & cmd.exe /c '"D:\SISTEMAS\ERPCLASS\erpclass-erp\compilar.bat" --no-pause > "%TEMP%\erp_build.log" 2>&1'
@@ -121,3 +138,15 @@ erro e recompile.
 
 Não use `Set-Location` + `cmd /c compilar.bat`: o `cmd` filho não herda o cwd.
 Use caminho absoluto entre aspas.
+
+## Testes em camadas
+
+Em toda mudança, inclusive no PDV:
+
+```powershell
+pwsh -NoProfile -File tests\run-all.ps1 -Alterados
+```
+
+Use `-SemCompilar` se o ERP acabou de ser compilado. A suíte geral
+(`tests\run-all.ps1` e `-Banco`) só roda quando o usuário pedir, antes de
+publicar versão. Se algum teste falhar, corrija ou avise; nunca ignore.

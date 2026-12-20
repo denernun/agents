@@ -12,6 +12,15 @@ command. Extend the current suite. Page objects should model repeated user
 interactions; fixtures should isolate test users/data. Prefer role/label locators
 and stable test IDs. Use the project's approved test environment and accounts.
 
+## Verify the test target
+
+Run state-changing journeys only against an authorized sandbox with verified
+identity, isolated storage, and synthetic accounts and data. Confirm the
+effective origin and that payments, wallets, notifications, fiscal issuance and
+similar services are stubbed or isolated. A hostname or an environment variable
+alone does not establish this. If the target or its dependencies cannot be
+verified, stop before the mutation and use a local fixture instead.
+
 ## Synchronize on observable behavior
 
 Register response listeners before the action that sends the request. Assert the
@@ -65,6 +74,12 @@ use `context.tracing.start({ screenshots: true, snapshots: true })` and
 `context.tracing.stop({ path: 'trace.zip' })`; do not mix manual tracing with a
 runner-managed trace. Video artifacts use the runner's `outputDir`.
 
+Keep traces, screenshots, videos and reports local by default. Authenticated
+capture can include cookies, headers, request bodies or private screen content.
+Export only an explicitly approved artifact after inspecting and redacting it.
+If the artifact cannot be safely redacted, share an authorized sanitized summary
+instead.
+
 ## CI and intermittent failures
 
 Use lockfile installs and the repository's test command, install browsers for its
@@ -80,4 +95,4 @@ do not report a skipped critical flow as passing.
 Report executed command, environment, passed/failed/skipped counts, retries and
 artifact paths. Do not execute real payment/fiscal issuance flows as test fixtures.
 
-Sources: [ECC e2e-testing](https://github.com/affaan-m/ECC/tree/8321021c54d670126ce3b2969d5deb880b4b0c2a/skills/e2e-testing), [Playwright assertions](https://playwright.dev/docs/test-assertions), [tracing](https://playwright.dev/docs/api/class-tracing). MIT; see [LICENSE](LICENSE).
+Sources: [ECC e2e-testing](https://github.com/affaan-m/ECC/tree/794513ac4b188d2bca645a9e44e258c89c8ba92e/skills/e2e-testing), [Playwright assertions](https://playwright.dev/docs/test-assertions), [tracing](https://playwright.dev/docs/api/class-tracing). MIT; see [LICENSE](LICENSE).

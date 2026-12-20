@@ -33,4 +33,4 @@ Completion evidence: endpoint/DTO diff, generated OpenAPI diff where applicable,
 and relevant integration checks for success, validation, authorization, empty
 results and pagination. Use commands already present in the repository.
 
-Source: [ECC api-design](https://github.com/affaan-m/ECC/tree/8321021c54d670126ce3b2969d5deb880b4b0c2a/skills/api-design), MIT; see [LICENSE](LICENSE).
+Source: [ECC api-design](https://github.com/affaan-m/ECC/tree/794513ac4b188d2bca645a9e44e258c89c8ba92e/skills/api-design), MIT; see [LICENSE](LICENSE).

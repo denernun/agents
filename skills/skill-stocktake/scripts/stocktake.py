@@ -20,7 +20,7 @@ def source_files(root):
             directories[:] = []
             continue
         seen.add(resolved)
-        directories[:] = sorted(d for d in directories if d not in {'.git', '__pycache__', 'node_modules'})
+        directories[:] = sorted(d for d in directories if d not in {'.git', '.trash', '__pycache__', 'node_modules'})
         for name in sorted(files):
             if name == '.agenthub-managed' or name.endswith('.pyc'):
                 continue

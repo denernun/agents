@@ -1,0 +1,30 @@
+# BEGIN AgentHub MCP
+[mcp_servers."codegraph"]
+command = "cmd"
+args = ["/c", "codegraph", "serve", "--mcp", "--path", "D:/SISTEMAS/ERPCLASS/erpclass-api"]
+cwd = "D:/SISTEMAS/ERPCLASS/erpclass-api"
+[mcp_servers."codegraph".env]
+"DO_NOT_TRACK" = "1"
+
+[mcp_servers."filesystem"]
+command = "cmd"
+args = ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem", "D:/SISTEMAS/ERPCLASS/erpclass-api", "D:/AGENTS"]
+
+[mcp_servers."mongodb"]
+command = "C:/Program Files/nodejs/node.exe"
+args = ["C:/Users/dener/AppData/Roaming/npm/node_modules/mongodb-mcp-server/dist/esm/index.js"]
+[mcp_servers."mongodb".env]
+"MDB_MCP_CONNECTION_STRING" = "mongodb://root:password@127.0.0.1:27017/erpclass?authSource=admin"
+"MDB_MCP_READ_ONLY" = "true"
+
+[mcp_servers."openapi"]
+command = "cmd"
+args = ["/c", "npx", "-y", "@ivotoby/openapi-mcp-server", "--tools", "dynamic"]
+[mcp_servers."openapi".env]
+"API_BASE_URL" = "https://localhost:3000"
+"OPENAPI_SPEC_PATH" = "https://localhost:3000/swagger/json"
+"REJECT_UNAUTHORIZED" = "false"
+"TOOLS_MODE" = "dynamic"
+"TRANSPORT_TYPE" = "stdio"
+"VERBOSE" = "false"
+# END AgentHub MCP
